@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <!-- Suppress Reflections warnings for optional Hadoop classes -->
+  <!-- These warnings occur when JanusGraph scans for optional dependencies -->
+  <logger name="org.reflections8.Reflections" level="ERROR"/>
+  
+  <!-- Suppress JanusGraph transaction warnings about missing indexes -->
+  <!-- These are informational and don't affect functionality -->
+  <logger name="org.janusgraph.graphdb.transaction.StandardJanusGraphTx" level="ERROR"/>
+  
+  <!-- Keep JanusGraph at INFO level (suppress WARN for missing optional deps) -->
+  <logger name="org.janusgraph" level="INFO"/>
+  
+  <!-- Keep our application logs at INFO level -->
+  <logger name="com.newgraph" level="INFO"/>
+  
+  <!-- Console appender -->
+  <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+    </encoder>
+  </appender>
+  
+  <!-- Root logger -->
+  <root level="INFO">
+    <appender-ref ref="STDOUT" />
+  </root>
+</configuration>

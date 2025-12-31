@@ -1,0 +1,85 @@
+services:
+  cassandra:
+    image: cassandra:5.0.5
+    container_name: mygraphdb-cassandra
+    ports:
+      - "9042:9042"
+      # Internal cluster ports (not exposed externally to avoid conflicts)
+      # - "7000:7000"  # Inter-node communication
+      # - "7001:7001"  # SSL inter-node communication
+      # - "7199:7199"  # JMX port
+    environment:
+      - CASSANDRA_CLUSTER_NAME=MyGraphDB
+      - CASSANDRA_DC=datacenter1
+      - CASSANDRA_RACK=rack1
+      - MAX_HEAP_SIZE=512M
+      - HEAP_NEWSIZE=100M
+    volumes:
+      - cassandra-data:/var/lib/cassandra
+    healthcheck:
+      test: ["CMD-SHELL", "nodetool status | grep -E '^UN' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    networks:
+      - mygraphdb-network
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: mygraphdb-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - CASSANDRA_HOST=cassandra
+      - CASSANDRA_PORT=9042
+      - JAVA_OPTS=-Xmx512m -Xms256m
+    depends_on:
+      cassandra:
+        condition: service_healthy
+    volumes:
+      - ./src/main/resources:/app/config:ro
+    networks:
+      - mygraphdb-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/api/graph/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: mygraphdb-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8080/api/graph
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+    depends_on:
+      backend:
+        condition: service_started
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+      - /app/node_modules
+    networks:
+      - mygraphdb-network
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+
+volumes:
+  cassandra-data:
+    driver: local
+
+networks:
+  mygraphdb-network:
+    driver: bridge

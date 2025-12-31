@@ -1,0 +1,18 @@
+target/
+project/target/
+.git/
+.gitignore
+*.md
+!README.md
+node_modules/
+frontend/
+.vscode/
+.idea/
+*.iml
+.DS_Store
+*.log
+*.swp
+*.swo
+*~
+# Exclude repo/ directory (local Maven repo, not needed - using Maven Central)
+repo/

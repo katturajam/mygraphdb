@@ -1,0 +1,231 @@
+/* Properties Panel Styles - Extracted from GraphVisualization.css */
+
+.node-properties-panel {
+  position: absolute;
+  background: linear-gradient(135deg, #2a2a2a 0%, #1e1e1e 100%);
+  border: 2px solid #61dafb;
+  border-radius: 8px;
+  padding: 0;
+  width: 500px;
+  max-width: calc(100vw - 20px);
+  max-height: calc(100vh - 20px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  transform: translate(-50%, -50%);
+  animation: slideIn 0.2s ease-out;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -45%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.node-properties-header {
+  user-select: none;
+  background: linear-gradient(135deg, #61dafb 0%, #4ecdc4 100%);
+  color: #1a1a1a;
+  padding: 12px 16px;
+  border-radius: 6px 6px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.node-properties-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.close-button {
+  background: transparent;
+  border: none;
+  color: #1a1a1a;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.close-button:hover {
+  background-color: rgba(26, 26, 26, 0.1);
+}
+
+.node-properties-content {
+  padding: 16px;
+  overflow-y: auto;
+  max-height: calc(100vh - 120px);
+}
+
+.property-section {
+  margin-bottom: 20px;
+}
+
+.property-section:last-child {
+  margin-bottom: 0;
+}
+
+.section-title {
+  color: #61dafb;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+}
+
+.table-container {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.properties-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  background-color: rgba(26, 26, 26, 0.5);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.table-header {
+  background-color: rgba(97, 218, 251, 0.2);
+  color: #61dafb;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(97, 218, 251, 0.3);
+}
+
+.property-value {
+  color: #fff;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.neighbors-scroll-container {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.neighbor-item {
+  background-color: rgba(26, 26, 26, 0.5);
+  border: 1px solid rgba(97, 218, 251, 0.2);
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 10px;
+  transition: all 0.2s ease;
+}
+
+.neighbor-item:hover {
+  border-color: rgba(97, 218, 251, 0.5);
+  background-color: rgba(26, 26, 26, 0.7);
+}
+
+.outgoing-item {
+  border-left: 3px solid #2ecc71;
+}
+
+.incoming-item {
+  border-left: 3px solid #e74c3c;
+}
+
+.edge-info {
+  margin-bottom: 8px;
+}
+
+.edge-label-title {
+  margin: 0 0 8px 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.outgoing-label {
+  color: #2ecc71;
+}
+
+.incoming-label {
+  color: #e74c3c;
+}
+
+.inline-arrow {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.outgoing-arrow {
+  color: #2ecc71;
+}
+
+.incoming-arrow {
+  color: #e74c3c;
+}
+
+.neighbor-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.neighbor-name {
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.neighbor-label {
+  color: #888;
+  font-size: 0.85rem;
+}
+
+.edge-properties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.edge-property {
+  background-color: rgba(97, 218, 251, 0.1);
+  color: #61dafb;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.panel-drag-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  cursor: move;
+  pointer-events: auto;
+}
+
